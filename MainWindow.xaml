@@ -158,7 +158,9 @@
                             <CheckBox x:Name="AffineCheck" Content="Affine fit"
                                       ToolTip="Affine fit the model output to the input" Margin="0,0,10,0"/>
                             <CheckBox x:Name="OnnxCheck" Content="ONNX backend"
-                                      ToolTip="Use ONNX inference (faster on DirectML/CoreML)"/>
+                                      ToolTip="Use ONNX inference (faster on DirectML/CoreML)" Margin="0,0,10,0"/>
+                            <CheckBox x:Name="CopyExifCheck" Content="Copy EXIF" IsChecked="True"
+                                      ToolTip="Copy EXIF metadata from CR3 to DNG (requires exiftool)"/>
                         </StackPanel>
 
                         <!-- Lumi -->

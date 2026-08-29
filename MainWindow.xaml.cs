@@ -299,7 +299,19 @@ public partial class MainWindow : Window
             await process.WaitForExitAsync();
 
             if (process.ExitCode == 0)
+            {
                 AppendLog($"✓ Done → {Path.GetFileName(output)}");
+
+                // Copy EXIF metadata from source CR3 to output DNG (if enabled)
+                if (CopyExifCheck.IsChecked == true)
+                {
+                    bool exifCopied = await ExifHelper.CopyExifAsync(input, output);
+                    if (exifCopied)
+                        AppendLog("✓ EXIF copied to DNG");
+                    else
+                        AppendLog("⚠ Could not copy EXIF (exiftool not found — metadata will be missing)");
+                }
+            }
             else
                 AppendLog($"✗ rawforge exited with code {process.ExitCode}");
 
